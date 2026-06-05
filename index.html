@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarDraft - ระบบสั่งงานเขียนแบบระบบโซล่าเซลล์</title>
+    
+    <!-- Link Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/navigation.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/forms.css">
+    <link rel="stylesheet" href="css/components/dashboard-modern.css">
+    
+    <!-- Chart.js for Dashboard Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Main SPA Layout -->
+    <div id="app-layout">
+        <!-- Sidebar Navigation (Loaded Dynamically) -->
+        <aside id="sidebar"></aside>
+
+        <!-- Header Bar (Loaded Dynamically) -->
+        <header id="header"></header>
+
+        <!-- Main Dynamic Content Panel -->
+        <main id="main-content">
+            <div id="router-view">
+                <!-- Pages are injected here dynamically via router.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Main ES Module Entry Point -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+@import url('variables.css');
+
+/* Resets */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    outline: none;
+    border: none;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Master Layout Structure */
+#app-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-rows: var(--header-height) 1fr;
+    grid-template-areas: 
+        "sidebar header"
+        "sidebar content";
+    min-height: 100vh;
+}
+
+/* Content Panel */
+#main-content {
+    grid-area: content;
+    padding: 10px 30px 30px 30px; /* Reduced top padding from 30px to 10px */
+    overflow-y: auto;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Page Transition Wrapper */
+.page-container {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Skeleton Loading Animation */
+.skeleton {
+    background: linear-gradient(90deg, 
+        var(--border-color) 25%, 
+        var(--bg-primary) 50%, 
+        var(--border-color) 75%
+    );
+    background-size: 200% 100%;
+    animation: loadingSkeleton 1.5s infinite;
+    border-radius: var(--border-radius-sm);
+}
+
+@keyframes loadingSkeleton {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Flex/Grid Helper Utilities */
+.flex-row {
+    display: flex;
+    align-items: center;
+}
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+.gap-sm { gap: 8px; }
+.gap-md { gap: 16px; }
+.gap-lg { gap: 24px; }
+
+/* Status Badges */
+.badge {
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.badge-requested {
+    color: var(--primary);
+    background-color: var(--primary-glow);
+}
+.badge-requested::before { background-color: var(--primary); }
+
+.badge-in_progress {
+    color: var(--warning);
+    background-color: var(--warning-bg);
+}
+.badge-in_progress::before { background-color: var(--warning); }
+
+.badge-reviewing {
+    color: var(--solar-gold);
+    background-color: var(--solar-gold-glow);
+}
+.badge-reviewing::before { background-color: var(--solar-gold); }
+
+.badge-completed {
+    color: var(--success);
+    background-color: var(--success-bg);
+}
+.badge-completed::before { background-color: var(--success); }
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    #app-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "header"
+            "content";
+    }
+    #main-content {
+        padding: 20px;
+    }
+}
